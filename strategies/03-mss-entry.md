@@ -1,5 +1,9 @@
 # 3. MSS Entry
 
+## Pictorial explanation
+
+![Bullish and bearish annotated schematic: mss entry](../assets/03-mss-entry.svg)
+
 ## Concept
 
 A Market Structure Shift (MSS) is an example reversal signal in which price breaks a previously confirmed opposing swing with directional displacement. It is a structural break, unlike CISD, which uses the opening price of a candle sequence.
@@ -29,5 +33,7 @@ A downward structure has a confirmed lower high at 110, followed by a reversal l
 A wick through the swing level is not sufficient. Cancel the pending setup if the reversal extreme is violated or the break is reversed by a candle closing back on the original side of the level before a retest. After entry, the planned stop defines the model exit, subject to actual fill risk.
 
 MSS can fail in a choppy range. A break in the direction of the established trend is continuation structure, not the reversal MSS described here.
+
+[View historical XAU/USD win-rate comparison](../research/win-rate-comparison.md)
 
 [Back to strategy index](../README.md)

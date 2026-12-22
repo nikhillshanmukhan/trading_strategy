@@ -1,5 +1,9 @@
 # 2. FVG Entry
 
+## Pictorial explanation
+
+![Bullish and bearish annotated schematic: fvg entry](../assets/02-fvg-entry.svg)
+
 ## Concept
 
 A fair value gap (FVG) is a price interval between the wicks of the first and third candles of a three-candle formation. This model studies a retracement into a gap formed during directional displacement.
@@ -42,5 +46,7 @@ The gap spans 103–106; its midpoint is 104.5. A later retracement to 104.5 is 
 ## Invalidation
 
 The setup is canceled if a completed candle closes beyond the far edge of the zone before entry, or if the originating swing is broken. A gap does not have to be revisited or respected.
+
+[View historical XAU/USD win-rate comparison](../research/win-rate-comparison.md)
 
 [Back to strategy index](../README.md)

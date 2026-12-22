@@ -1,5 +1,9 @@
 # 4. 4H Trend Breakout
 
+## Pictorial explanation
+
+![Bullish and bearish annotated schematic: 4h trend breakout](../assets/04-4h-trend-breakout.svg)
+
 ## Concept
 
 This playbook interprets the four-hour trend breakout as a **continuation** setup: a completed 4-hour candle breaks the most recent confirmed trend-side swing. The rule uses horizontal structure, not diagonal trendlines.
@@ -38,5 +42,7 @@ This playbook interprets the four-hour trend breakout as a **continuation** setu
 An unfinished H4 candle or an intrabar wick is not a confirmed breakout. Cancel a pending entry if a completed H4 candle closes back within the prior range or the trend-defining swing fails. A breakout may continue without a retest; in this model such an entry is missed, not chased.
 
 Fix session and H4 candle alignment when comparing results because different feeds can create different bars.
+
+[View historical XAU/USD win-rate comparison](../research/win-rate-comparison.md)
 
 [Back to strategy index](../README.md)

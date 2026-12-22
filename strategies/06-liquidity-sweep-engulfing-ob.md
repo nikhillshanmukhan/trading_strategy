@@ -1,5 +1,9 @@
 # 6. Liquidity Sweep + Engulfing + OB Entry
 
+## Pictorial explanation
+
+![Bullish and bearish annotated schematic: liquidity sweep engulfing ob](../assets/06-liquidity-sweep-engulfing-ob.svg)
+
 ## Concept
 
 This reversal setup requires three components in sequence: a liquidity sweep, an engulfing confirmation, and a retracement into an identified order block (OB).
@@ -38,5 +42,7 @@ The sweep traded below 100 and closed above it. The second candle's body covers 
 ## Invalidation
 
 There is no valid model entry without both the sweep and a completed engulfing displacement. Cancel the pending setup if price closes through the far edge of the block or breaches the sweep extreme before the retest. The order block is a chart-defined hypothesis, not proof of institutional activity.
+
+[View historical XAU/USD win-rate comparison](../research/win-rate-comparison.md)
 
 [Back to strategy index](../README.md)

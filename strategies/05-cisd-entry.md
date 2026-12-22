@@ -1,5 +1,9 @@
 # 5. CISD Entry
 
+## Pictorial explanation
+
+![Bullish and bearish annotated schematic: cisd entry](../assets/05-cisd-entry.svg)
+
 ## Concept
 
 Change in State of Delivery (CISD) studies a potential turning point when price closes beyond the opening price of the preceding opposing candle or candle sequence. Because it does not require a swing break, it may occur earlier than an MSS, but can also signal a temporary change.
@@ -33,5 +37,7 @@ The first bearish candle opened at 105. The confirmation candle closes at 106, a
 ## Invalidation
 
 A wick above or below the opening price without a confirming close is insufficient. Cancel the pending setup if a completed candle reverses across the reference level or the recent reversal extreme fails before entry. Multiple possible candle sequences can generate different reference levels; define the sequence before reviewing outcomes.
+
+[View historical XAU/USD win-rate comparison](../research/win-rate-comparison.md)
 
 [Back to strategy index](../README.md)

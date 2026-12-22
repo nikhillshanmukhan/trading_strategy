@@ -15,6 +15,14 @@ A price-action playbook covering six liquidity, market-structure and candlestick
 
 Each setup includes bullish and bearish conditions, confirmation, entry, invalidation, and fictional examples.
 
+## Pictorial guides and win rates
+
+Every strategy page contains original bullish and bearish candlestick diagrams with numbered steps. The charts are schematic, not historical price data.
+
+[View the XAU/USD backtest and win-rate comparison](research/win-rate-comparison.md) — March–September 2026, 15-minute entries and four-hour trend breakout.
+
+![Win-rate comparison](assets/win-rate-comparison.svg)
+
 ## Terminology
 
 - **Liquidity sweep:** price trades beyond a previously identified high or low and closes back inside that level in this playbook. A price chart does not prove who placed orders or why price moved.
@@ -42,4 +50,4 @@ For consistent chart replay:
 - [CISD: candle-opening reference levels](https://www.equiti.com/sc-en/news/trading-ideas/what-is-cisd-change-in-state-of-delivery-ict/)
 - [Investor.gov: stop orders and execution risk](https://www.investor.gov/introduction-investing/investing-basics/glossary/stop-order)
 
-> For educational chart study only. There are no live orders, backtest results or promises of profitability. Markets are risky, and losses can exceed planned risk, especially with leverage.
+> For educational chart study only. There are no live orders or promises of profitability. The linked historical comparison is an exploratory test of example rules, not a validated trading system. Markets are risky, and losses can exceed planned risk, especially with leverage.

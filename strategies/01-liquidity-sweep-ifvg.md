@@ -1,5 +1,9 @@
 # 1. Liquidity Sweep + IFVG
 
+## Pictorial explanation
+
+![Bullish and bearish annotated schematic: liquidity sweep ifvg](../assets/01-liquidity-sweep-ifvg.svg)
+
 ## Concept
 
 This reversal hypothesis combines a failed break of a prior swing level with a violation of a fair value gap in the opposite direction. The breached gap becomes an area to study for a potential retest.
@@ -39,5 +43,7 @@ The entry-to-stop distance is 6, and the target distance is 12: planned 2R befor
 ## Invalidation
 
 Cancel the pending setup if price closes back through the far side of the IFVG or violates the sweep extreme before the retest. The zone may fail even after a valid confirmation; an apparent sweep can become a sustained breakout.
+
+[View historical XAU/USD win-rate comparison](../research/win-rate-comparison.md)
 
 [Back to strategy index](../README.md)
