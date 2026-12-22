@@ -20,7 +20,7 @@ function research(csv, cost=0.50) {
      sweeps=sweeps.filter(s=>i-s.i<=8);
      const recent=(d,n=8)=>sweeps.filter(s=>s.d===d&&i-s.i<=n).at(-1);
      let signal=null;
-     const offer=(d,e,ext,invalid=ext)=>{const s=ext-d*0.1,risk=d*(e-s);if(!signal&&risk>0&&d*(b.c-e)>=0)signal={i,d,e,s,t:e+d*2*risk,invalid};};
+     const offer=(d,e,ext,invalid=ext)=>{const s=ext-d*0.1,risk=d*(e-s);if(!signal&&risk>=0.10-1e-9&&d*(b.c-e)>=0)signal={i,d,e,s,t:e+d*2*risk,invalid};};
      if(kind==="ifvg"&&strong&&p){for(const g of gaps.slice().reverse()){if(g.used||i-g.i>20)continue;const d=-g.d,sw=recent(d);if(sw&&sw.i<=i&&((d===1&&bull&&p.c<=g.h&&b.c>g.h)||(d===-1&&bear&&p.c>=g.l&&b.c<g.l))){offer(d,(g.l+g.h)/2,sw.ext,d===1?g.l:g.h);g.used=true;break;}}}
      // Invalidate old, non-inverted gaps on the first close through the far edge.
      gaps=gaps.filter(g=>i-g.i<=20&&!g.used&&!((g.d===1&&b.c<g.l)||(g.d===-1&&b.c>g.h)));
@@ -64,7 +64,7 @@ function research(csv, cost=0.50) {
        else if(i-q.entry+1>=hold)close(b.c,"timeout");}
      if(!pos&&!pending&&map.has(i))pending=map.get(i);
    }
-   const n=results.length,w=results.filter(q=>q.p>0).length,l=results.filter(q=>q.p<0).length;
+   const n=results.length,w=results.filter(q=>q.p>1e-8).length,l=results.filter(q=>q.p<-1e-8).length;
    return {strategy:kind,signals:map.size,trades:n,wins:w,losses:l,flat:n-w-l,winRate:n?100*w/n:null,meanR:n?results.reduce((s,q)=>s+q.r,0)/n:null,targets:results.filter(q=>q.why==="target").length,stops:results.filter(q=>q.why==="stop").length,timeouts,openAtEnd:pos?1:0,pendingAtEnd:pending?1:0,expired,unfilled};
  }
  return {data:{bars:bars.length,h4:four.length,partialH4:four.filter(b=>b.count!==16).length,start:new Date(bars[0].t).toISOString(),end:new Date(bars.at(-1).t).toISOString()},cost,results:["ifvg","fvg","mss","h4","cisd","ob"].map(k=>simulate(k==="h4"?four:bars,k,cost))};

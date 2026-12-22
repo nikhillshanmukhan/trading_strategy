@@ -1,76 +1,63 @@
-# XAU/USD win-rate comparison — Dukascopy BID quotes
+# XAU/USD win-rate comparison — user-supplied dataset
 
-This is an exploratory rerun of the same six mechanical strategy models using a documented archive of Dukascopy historical quotes. It is **not** a claim about universal or future win rates.
+Exploratory historical backtest of six mechanical interpretations of the strategy playbook, using the provided `XAU_15m_data.csv`. This replaces the previous provider-archive comparison as the main result. No future performance is implied.
 
-![Dukascopy archive sample win-rate comparison](../assets/win-rate-comparison.svg)
+![Win rates using the supplied XAU/USD data](../assets/win-rate-comparison.svg)
 
-## Data provenance and results
+## Dataset and model
 
-- Market: XAU/USD (gold vs US dollar).
-- Original price provider: Dukascopy. The files were obtained from [Market-Data-Lab's public Dukascopy M1 BID/ASK archive](https://github.com/kevingtlin/Market-Data-Lab/blob/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/XAUUSD_DUKASCOPY_M1_BID_ASK_README.md), pinned to commit `9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7`. The archive documents downloads via dukascopy-node; this is an archived BID-side copy, **not a fresh direct export independently verified against Dukascopy**. The [official export widget](https://www.dukascopy.com/api/data/get/historical-data-export) reported that it was temporarily unavailable when checked.
-- Test period: **26 March 2026 02:30 UTC to 25 September 2026 20:30 UTC** (last M15 bar start), the same range as the previous provider sample.
-- Input: 230,258 archived one-minute BID rows in the test interval. UTC aggregation yielded 11,981 M15 bars and 810 H4 buckets.
-- Timeframes: 15 minutes for setups 1, 2, 3, 5 and 6; four hours for setup 4.
-- Primary model: unchanged fixed 2R price target, $0.10/oz stop buffer and $0.50/oz assumed round-trip trading friction. Actual BID/ASK spreads were not simulated; this preserves comparability with the previous data source.
-- A win is a closed trade with positive P&L after assumed costs, including profitable time exits. R is net P&L divided by planned initial price risk.
+- Input: `XAU_15m_data.csv`, supplied by the repository owner. The file itself is not published in the repository.
+- Coverage: **11 June 2004 07:15 to 30 January 2026 23:45**, as recorded in the source file. The CSV has no timezone or broker metadata; timestamps are treated as UTC-like file-clock values solely for deterministic four-hour aggregation. The venue/quote side is not independently known.
+- 494,235 M15 OHLCV observations, 32,960 aggregated H4 buckets; all 494,235 rows retained, including 5,191 flat-price candles. No duplicate or out-of-order timestamps, missing numeric values, invalid OHLC relationships, nonpositive prices, or misaligned 15-minute timestamps were found. Time gaps are retained, not interpolated.
+- Five strategies use the original M15 observations; the four-hour breakout uses UTC-like aligned 4-hour OHLC aggregation. 8,223 H4 buckets contain fewer than 16 observed M15 bars.
+- Fixed 2R price target, $0.10/oz stop buffer, minimum planned risk distance $0.10/oz, and $0.50/oz assumed round-trip friction.
+- Wins are trades with net P&L greater than $0.00000001/oz, losses less than minus that value; remaining outcomes are classified as breakeven. Win rate = wins / all closed trades, including breakevens in the denominator. R is net P&L divided by initial planned risk.
+- All six models execute independently. Total closed trades across models: 68,829; overlapping markets/times mean this is not a combined portfolio count of independent opportunities.
 
-| Strategy | TF | Closed | Wins | Losses | Win rate | Avg net R | Time exits |
+## Full history (2004–2026)
+
+| Strategy | TF | Closed | Wins | Losses | Breakeven | Win rate | Mean net R |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Liquidity Sweep + IFVG | 15m | 214 | 66 | 148 | 30.8% | -0.168 | 7 |
-| FVG Entry | 15m | 409 | 153 | 256 | 37.4% | -0.021 | 38 |
-| MSS Entry | 15m | 154 | 46 | 108 | 29.9% | -0.143 | 18 |
-| 4H Trend Breakout | 4H | 16 | 9 | 7 | 56.3% | 0.263 | 10 |
-| CISD Entry | 15m | 835 | 273 | 562 | 32.7% | -0.129 | 29 |
-| Liquidity Sweep + Engulfing + OB | 15m | 107 | 41 | 66 | 38.3% | 0.022 | 2 |
+| Liquidity Sweep + IFVG | 15m | 8307 | 2813 | 5490 | 4 | 33.86% | -0.391 |
+| FVG Entry | 15m | 16922 | 5964 | 10946 | 12 | 35.24% | -0.263 |
+| MSS Entry | 15m | 6465 | 2284 | 4175 | 6 | 35.33% | -0.208 |
+| 4H Trend Breakout | 4H | 550 | 236 | 313 | 1 | 42.91% | -0.072 |
+| CISD Entry | 15m | 32884 | 10843 | 22023 | 18 | 32.97% | -0.473 |
+| Liquidity Sweep + Engulfing + OB | 15m | 3701 | 1179 | 2520 | 2 | 31.86% | -0.564 |
 
-The four-hour breakout recorded the highest observed win rate but had only 16 closed trades (9 wins); ten were time exits and just three reached the 2R target. Among M15 setups, sweep + engulfing + OB had the highest observed win percentage and a slightly positive mean net R at the assumed cost. Both rankings are sample-dependent and do not establish persistent profitability.
+**All six models have negative mean net R over the full sample under this cost assumption.** H4 had the highest observed win rate but also had 305 time exits and 53 target hits among 550 closed trades; win rate alone does not demonstrate profitability.
 
-## Comparison with the previous data source
+## Recent sample (2024–January 2026)
 
-Same strategy code, period, fee assumption, and targets; candle feed and resulting signals differ.
+Same model, separately restarted at 1 January 2024 (first available bar: 2 January, 01:00); 46,517 M15 bars. This is a descriptive subsample of the full sample, not an independent or out-of-sample test.
 
-| Strategy | Previous GetData sample | Dukascopy archive | Change (percentage points) |
-|---|---:|---:|---:|
-| Liquidity Sweep + IFVG | 30.6% | 30.8% | +0.3 |
-| FVG Entry | 37.3% | 37.4% | +0.1 |
-| MSS Entry | 36.0% | 29.9% | -6.1 |
-| 4H Trend Breakout | 53.8% | 56.3% | +2.4 |
-| CISD Entry | 30.6% | 32.7% | +2.1 |
-| Liquidity Sweep + Engulfing + OB | 35.2% | 38.3% | +3.2 |
+| Strategy | Closed | Wins | Losses | Breakeven | Win rate | Mean net R |
+|---|---:|---:|---:|---:|---:|---:|
+| Liquidity Sweep + IFVG | 857 | 289 | 568 | 0 | 33.72% | -0.317 |
+| FVG Entry | 1645 | 582 | 1063 | 0 | 35.38% | -0.116 |
+| MSS Entry | 692 | 254 | 437 | 1 | 36.71% | -0.055 |
+| 4H Trend Breakout | 42 | 21 | 21 | 0 | 50.00% | 0.177 |
+| CISD Entry | 3281 | 1119 | 2162 | 0 | 34.11% | -0.199 |
+| Liquidity Sweep + Engulfing + OB | 369 | 110 | 259 | 0 | 29.81% | -0.374 |
 
-## Cost sensitivity
+H4 records a positive mean net R in the recent subsample but has only 42 closed trades. The contrast with the full history highlights sensitivity to the market period.
 
-Mean net R for the same simulated trades:
+## Cost sensitivity — full history
 
-| Strategy | $0.50/oz round trip | $1.00/oz round trip |
-|---|---:|---:|
-| Liquidity Sweep + IFVG | -0.168 | -0.238 |
-| FVG Entry | -0.021 | -0.063 |
-| MSS Entry | -0.143 | -0.175 |
-| 4H Trend Breakout | 0.263 | 0.256 |
-| CISD Entry | -0.129 | -0.206 |
-| Liquidity Sweep + Engulfing + OB | 0.022 | -0.085 |
+| Strategy | Win rate at $0.50/oz | Mean net R at $0.50/oz | Win rate at $1.00/oz | Mean net R at $1.00/oz |
+|---|---:|---:|---:|---:|
+| Liquidity Sweep + IFVG | 33.86% | -0.391 | 32.48% | -0.759 |
+| FVG Entry | 35.24% | -0.263 | 34.03% | -0.516 |
+| MSS Entry | 35.33% | -0.208 | 34.04% | -0.390 |
+| 4H Trend Breakout | 42.91% | -0.072 | 41.45% | -0.113 |
+| CISD Entry | 32.97% | -0.473 | 30.09% | -0.913 |
+| Liquidity Sweep + Engulfing + OB | 31.86% | -0.564 | 28.18% | -1.065 |
 
-These cost assumptions are not measured broker spreads or trading fees.
+These are fixed cost assumptions, not historical broker spreads or fees. Their relative impact changes substantially across 21 years of gold prices, ticks, volatility and market conditions.
 
-## Data preparation and checks
+## Numerical correction
 
-Each selected M1 file was read from its pinned archive revision, with ascending timestamps and positive, internally consistent OHLC prices checked. Some archive months contain calendar-minute rows (including flat carried-forward prices), others contain session-only rows.
-
-M15 open = first available open, high = maximum high, low = minimum low, close = last available close within each UTC 15-minute interval. We discard wholly flat M15 buckets (high equals low) as a transparent proxy for non-trading periods; it can also remove genuinely flat active intervals. No missing minutes are invented or interpolated.
-
-| UTC month | M1 rows in period | M15 buckets before filtering | Wholly flat removed | Retained M15 | Partial retained buckets |
-|---|---:|---:|---:|---:|---:|
-| 2026-03 | 8490 | 566 | 208 | 358 | 0 |
-| 2026-04 | 43200 | 2880 | 948 | 1932 | 0 |
-| 2026-05 | 44640 | 2976 | 1054 | 1922 | 0 |
-| 2026-06 | 36479 | 2432 | 424 | 2008 | 1 |
-| 2026-07 | 37739 | 2516 | 424 | 2092 | 1 |
-| 2026-08 | 33776 | 2252 | 312 | 1940 | 4 |
-| 2026-09 | 25934 | 1729 | 0 | 1729 | 1 |
-| **Total** | **230258** | **15351** | **3370** | **11981** | **7** |
-
-The M15 bars are aggregated into UTC H4 buckets by the unchanged backtest engine. 160 H4 buckets have fewer than 16 M15 bars due to the filtered session boundaries or missing observations.
+The larger dataset exposed nearly zero planned stop distances in the former backtester, creating enormous, meaningless average-R outliers when dividing costs by risk. The revised engine rejects signals whose planned entry-to-stop distance is less than $0.10/oz (with a tiny numerical tolerance), and treats P&L within ±$0.00000001/oz as breakeven. This is a disclosed model change, not tuned to maximize win rate. Consequently the results are not strictly comparable with the earlier archive report. All other strategy selection and execution rules remain the same.
 
 ## Mechanical definitions
 
@@ -91,28 +78,29 @@ The code uses the examples in the playbook as a starting point, with the followi
 - Signals are evaluated at bar close; a retest order can first fill on the next bar. Orders expire after 8 M15 bars or 4 H4 bars. A pre-fill open beyond the planned stop cancels the pending order; a close beyond the setup's invalidation level cancels it if no entry occurred.
 - A position or pending entry prevents another entry within the same model. Models run independently and may overlap each other.
 - Entries are modeled at the intended limit price, even if a bar opens at a better level. Stops can fill at worse opening prices. If stop and target are both touched in a bar, stop is assumed first. The target is not credited on the entry bar because OHLC cannot establish the sequence.
-- Positions still open after 48 M15 bars or 12 H4 bars are closed at that bar's close. Three open positions at the sample end are excluded from win rates (one each for IFVG, FVG and CISD). MSS also had one pending entry at the end that never filled.
+- Positions still open after 48 M15 bars or 12 H4 bars are closed at that bar's close. Two open positions at the full-sample end are excluded from win rates (one each for FVG and CISD).
 - For consistent comparison the backtest replaces discretionary opposing-liquidity targets with a fixed 2R target. Short positions are hypothetical, with no financing or borrow model.
-- The H4 series includes partial buckets described above. Archive feed coverage and prices were not independently verified against a direct Dukascopy export. The coarser H4 candles increase execution-path uncertainty.
-- This is a single provider archive and the same date interval as the previous sample, not an independent validation set. The rules were not validated on an untouched period, and results can differ sharply for a different broker, period, timeframe or interpretation. No leverage, position sizing, equity curve or capacity is modeled.
+- The H4 series includes 8,223 partial buckets. The input's broker, timezone, quote side, and completeness are not independently verified. The coarser H4 candles increase execution-path uncertainty.
+- This is an exploratory historical test of the provided data, not an independent validation set. The rules were not validated on an untouched period, and results can differ sharply for a different broker, period, timeframe or interpretation. No leverage, position sizing, equity curve or capacity is modeled.
 
 ## Reproduce
 
-With Node.js 18+ and no additional packages, fetch the seven M1 BID files from the archive's pinned commit (source data are not redistributed here) and run:
+Place your original CSV outside tracked Git files (data is deliberately not included). With Node.js 18+ and no dependencies:
 
 ```bash
-mkdir -p data/dukascopy
-for m in 03 04 05 06 07 08 09; do
-  curl -fL "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_${m}.csv" -o "data/dukascopy/xauusd_bid_m1_2026_${m}.csv" || exit 1
-done
-
-node research/prepare-dukascopy.js data/dukascopy data/XAUUSD_15m.csv
-node research/compare-win-rates.js data/XAUUSD_15m.csv
-node research/compare-win-rates.js data/XAUUSD_15m.csv 1.00
+node research/prepare-user-dataset.js XAU_15m_data.csv XAU_15m_standard.csv
+node research/compare-win-rates.js XAU_15m_standard.csv
+node research/compare-win-rates.js XAU_15m_standard.csv 1.00
+node research/prepare-user-dataset.js XAU_15m_data.csv XAU_15m_recent.csv 2024-01-01
+node research/compare-win-rates.js XAU_15m_recent.csv
 ```
 
-Aggregated M15 CSV SHA-256: `73633066367b013d4938d88030147df09969a7411aac125731903114949e2356`.
+Original CSV SHA-256: `a48336b48c030bc407a5b53123fa46b328b74215bd7865f16890b3147a3d70b6`.
 
-The strategy engine and its assumptions remain unchanged. Results are educational and no investment action is recommended.
+Converted full CSV SHA-256: `fa4371e415d149cb3a47855d8a26aa0ac9f9bd796e3c9b80c63a5d7d9571760c`.
 
-[Return to index](../README.md)
+Converted recent CSV SHA-256: `88d11cbf7ace4eb5c0b61f417d1521db1fcaa6e9409990ddf9a777a91a457e3b`.
+
+The source dates are converted to ISO format by preserving the file clock and adding a UTC-like marker for parsing, not by determining its actual timezone.
+
+[Return to strategy index](../README.md)

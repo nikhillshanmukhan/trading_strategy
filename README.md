@@ -19,7 +19,7 @@ Each setup includes bullish and bearish conditions, confirmation, entry, invalid
 
 Every strategy page contains original bullish and bearish candlestick diagrams with numbered steps. The charts are schematic, not historical price data.
 
-[View the XAU/USD backtest and win-rate comparison](research/win-rate-comparison.md) — March–September 2026, from a pinned public archive of Dukascopy BID quotes, 15-minute entries and four-hour trend breakout.
+[View the XAU/USD backtest and win-rate comparison](research/win-rate-comparison.md) — 11 June 2004–30 January 2026, using the supplied XAU_15m_data.csv (494,235 candles), with 15-minute entries and four-hour trend breakout. Includes a recent 2024–2026 subsample.
 
 ![Win-rate comparison](assets/win-rate-comparison.svg)
 
